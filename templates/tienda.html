@@ -1,0 +1,483 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - Multideporte Pro (FIXED)</title>
+    <!-- Incluir Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Incluir Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Estilos base */
+        :root {
+            --primary: #0d6efd; /* Azul de Bootstrap */
+            --accent-blue: #0b5ed7; /* Un azul más oscuro */
+            --bg-dark: #121519; /* Fondo muy oscuro */
+        }
+        body {
+            background-color: var(--bg-dark);
+        }
+        .container {
+            padding-bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- CONTENEDOR PRINCIPAL CON DISEÑO FLUIDO -->
+<div class="container my-5" style="max-width: 1200px;">
+    <h1 class="text-white mb-4 display-4 fw-bold">Tienda Oficial Multideporte Pro</h1>
+    <p class="text-secondary mb-5 lead">Equípate con nuestros productos exclusivos para el entrenamiento y el estilo de vida deportivo.</p>
+
+    <!-- Contenedor para mensajes de estado (conexión, errores) -->
+    <div id="status-message-container" class="mb-4">
+        <div id="connection-status" class="alert alert-info text-center d-block" role="alert" style="border-radius: 0.5rem;">
+            Conectando a la base de datos...
+        </div>
+        <div id="error-alert" class="alert alert-danger text-center d-none" role="alert" style="border-radius: 0.5rem;">
+            <!-- Los errores de Firebase se mostrarán aquí por JS -->
+        </div>
+    </div>
+
+    <div class="row">
+        
+        {# COLUMNA IZQUIERDA: LISTA DE PRODUCTOS #}
+        <div class="col-lg-8">
+            <h2 class="text-white mb-4 fs-3">Productos Destacados</h2>
+            
+            <div id="product-list" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                
+                <!-- PRODUCTO 1: Camiseta -->
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-lg" style="background-color: #1a1e24; border-radius: 1rem;">
+                        <div class="card-img-top p-4 text-center" style="height: 250px; background-color: #1a1e24;">
+                            <i class="fas fa-tshirt fa-7x text-primary" style="opacity: 0.8;"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="card-title text-white fw-bold">Camiseta Oficial Pro</h5>
+                                <p class="card-text text-secondary mb-3 small">Tejido transpirable de alta tecnología.</p>
+                            </div>
+                            <div>
+                                <p class="fw-bolder text-warning fs-4">$49.99 <span class="small text-secondary">USD</span></p>
+                                <button class="btn btn-primary w-100 fw-bold add-to-cart-btn" 
+                                    style="background-color: var(--primary); border-color: var(--primary); border-radius: 0.5rem;" 
+                                    data-product-id="PROD-CAMI-001" 
+                                    data-name="Camiseta Oficial Pro" 
+                                    data-price="49.99" 
+                                    disabled>
+                                    <i class="fas fa-sync-alt fa-spin me-2"></i> Conectando...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTO 2: Gorra -->
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-lg" style="background-color: #1a1e24; border-radius: 1rem;">
+                        <div class="card-img-top p-4 text-center" style="height: 250px; background-color: #1a1e24;">
+                            <i class="fas fa-baseball-ball fa-7x text-info" style="opacity: 0.8;"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="card-title text-white fw-bold">Gorra con Logo Bordado</h5>
+                                <p class="card-text text-secondary mb-3 small">Protección solar y ajuste perfecto.</p>
+                            </div>
+                            <div>
+                                <p class="fw-bolder text-warning fs-4">$25.00 <span class="small text-secondary">USD</span></p>
+                                <button class="btn btn-primary w-100 fw-bold add-to-cart-btn" 
+                                    style="background-color: var(--primary); border-color: var(--primary); border-radius: 0.5rem;" 
+                                    data-product-id="PROD-GORR-002" 
+                                    data-name="Gorra Logo Bordado" 
+                                    data-price="25.00" 
+                                    disabled>
+                                    <i class="fas fa-sync-alt fa-spin me-2"></i> Conectando...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PRODUCTO 3: Balón de Juego -->
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-lg" style="background-color: #1a1e24; border-radius: 1rem;">
+                        <div class="card-img-top p-4 text-center" style="height: 250px; background-color: #1a1e24;">
+                            <i class="fas fa-futbol fa-7x text-success" style="opacity: 0.8;"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="card-title text-white fw-bold">Balón de Juego Profesional</h5>
+                                <p class="card-text text-secondary mb-3 small">Máximo agarre y trayectoria precisa.</p>
+                            </div>
+                            <div>
+                                <p class="fw-bolder text-warning fs-4">$89.99 <span class="small text-secondary">USD</span></p>
+                                <button class="btn btn-primary w-100 fw-bold add-to-cart-btn" 
+                                    style="background-color: var(--primary); border-color: var(--primary); border-radius: 0.5rem;" 
+                                    data-product-id="PROD-BALO-003" 
+                                    data-name="Balón Profesional" 
+                                    data-price="89.99" 
+                                    disabled>
+                                    <i class="fas fa-sync-alt fa-spin me-2"></i> Conectando...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {# COLUMNA DERECHA: CARRITO #}
+        <div class="col-lg-4 mt-5 mt-lg-0">
+            <!-- Diseño fijo en la parte superior -->
+            <div class="card border-0 shadow-lg sticky-top" style="background-color: #1a1e24; border-radius: 1rem; top: 20px;">
+                <div class="card-header border-0 p-3" style="background-color: var(--accent-blue); border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+                    <h5 class="mb-0 text-white fw-bold"><i class="fas fa-shopping-cart me-2"></i> Tu Carrito</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul id="cart-items" class="list-group list-group-flush mb-3">
+                        <li class="list-group-item text-secondary p-2" style="background-color: #1a1e24;">Cargando carrito...</li>
+                    </ul>
+                    
+                    <div class="d-flex justify-content-between align-items-center fw-bold border-top pt-3 mt-3" style="border-color: #333 !important;">
+                        <span class="text-white fs-5">Total:</span>
+                        <span id="cart-total" class="text-warning fs-5">$0.00</span>
+                    </div>
+                    
+                    <button id="checkout-btn" class="btn btn-success w-100 mt-3 fw-bold" style="border-radius: 0.5rem;" disabled>
+                        Finalizar Compra
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. CÓDIGO DEL CARRITO (Lógica y Listeners) -->
+<script type="module">
+    // =====================================================================
+    // PASO 1: IMPORTACIONES Y CONFIGURACIÓN DE FIREBASE/FIRESTORE
+    // =====================================================================
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, getDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Habilitar logs para depuración
+    setLogLevel('Debug');
+
+    // Variables de configuración globales inyectadas por el entorno (ahora se leen directamente)
+    const firebaseConfigString = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    // Variables de estado
+    let db;
+    let auth;
+    let userId = null;
+    let cartRef = null;
+    let isFirebaseReady = false;
+
+    // Elementos del DOM
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const statusEl = document.getElementById('connection-status');
+    const errorEl = document.getElementById('error-alert');
+    // Colección de todos los botones de añadir al carrito
+    const addToCartButtons = document.querySelectorAll('.add-to-cart-btn'); 
+
+    /**
+     * Habilita/Deshabilita los botones de "Añadir al Carrito" y actualiza su texto/icono.
+     * @param {boolean} enabled - Si los botones deben estar habilitados.
+     */
+    const enableCartButtons = (enabled) => {
+        const textReady = '<i class="fas fa-cart-plus me-2"></i> Añadir al Carrito';
+        const textConnecting = '<i class="fas fa-sync-alt fa-spin me-2"></i> Conectando...';
+
+        addToCartButtons.forEach(button => {
+            button.disabled = !enabled;
+            // FIX: Usamos innerHTML para mantener el icono de Font Awesome
+            button.innerHTML = enabled ? textReady : textConnecting;
+        });
+
+        // Solo asignamos los listeners de click una vez, cuando están listos
+        if (enabled && !document.querySelector('.add-to-cart-btn[data-listener-set="true"]')) {
+             // Marcamos los botones para no duplicar listeners
+            setupAddToCartListeners(); 
+            addToCartButtons.forEach(button => button.dataset.listenerSet = 'true');
+        }
+    };
+
+    /**
+     * Inicializa Firebase, realiza la autenticación y establece el listener del carrito.
+     */
+    const initFirebase = async () => {
+        // Aseguramos que los botones estén deshabilitados al iniciar
+        enableCartButtons(false); 
+        statusEl.classList.remove('d-none', 'alert-success', 'alert-danger');
+        statusEl.classList.add('alert-info');
+        statusEl.textContent = "Inicializando Firebase...";
+        errorEl.classList.add('d-none'); 
+
+        let firebaseConfig = {};
+
+        // 1. Validar la configuración de Firebase
+        if (!firebaseConfigString || firebaseConfigString.trim() === '') {
+            statusEl.classList.add('d-none');
+            errorEl.classList.remove('d-none');
+            errorEl.innerHTML = "<strong>ERROR CRÍTICO:</strong> La configuración de Firebase está vacía. Las funciones del carrito están deshabilitadas.";
+            isFirebaseReady = false;
+            return;
+        }
+
+        try {
+            // Parseamos la configuración REAL proporcionada por el entorno
+            firebaseConfig = JSON.parse(firebaseConfigString);
+            
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            
+            // 2. AUTENTICACIÓN Y OBSERVACIÓN DE CAMBIOS
+            statusEl.textContent = "Autenticando usuario...";
+
+            // onAuthStateChanged se disparará después de signInWithCustomToken o signInAnonymously
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    userId = user.uid;
+                    isFirebaseReady = true;
+
+                    statusEl.classList.remove('alert-info', 'alert-danger');
+                    statusEl.classList.add('alert-success');
+                    statusEl.innerHTML = `Conexión OK. <strong>ID de Sesión:</strong> ${userId.substring(0, 8)}...`;
+                    setTimeout(() => statusEl.classList.add('d-none'), 3000); 
+
+                    // Definir la referencia del carrito (Path privado)
+                    // /artifacts/{appId}/users/{userId}/cart/current_cart
+                    cartRef = doc(db, `/artifacts/${appId}/users/${userId}/cart/current_cart`);
+                    
+                    // Empezar a escuchar los cambios en tiempo real y habilitar botones
+                    setupCartListener(); 
+                    enableCartButtons(true);
+                    
+                } else {
+                    isFirebaseReady = false;
+                    enableCartButtons(false);
+                    statusEl.classList.add('d-none');
+                    errorEl.classList.remove('d-none');
+                    errorEl.innerHTML = '<strong>Error de Autenticación:</strong> No se pudo iniciar sesión. Verifica la Consola.';
+                }
+            });
+
+            // Intentar iniciar sesión (esto disparará onAuthStateChanged)
+            if (initialAuthToken) { 
+                await signInWithCustomToken(auth, initialAuthToken);
+            } else {
+                await signInAnonymously(auth);
+            }
+
+
+        } catch (error) {
+            console.error("Error al inicializar/autenticar Firebase:", error);
+            statusEl.classList.add('d-none');
+            errorEl.classList.remove('d-none');
+            // Muestra el error específico 
+            errorEl.innerHTML = `<strong>Error Crítico de Conexión:</strong> Firebase: Error (${error.code}). Verifica la Consola para más detalles.`; 
+            isFirebaseReady = false;
+            enableCartButtons(false);
+        }
+    };
+    
+    // =====================================================================
+    // PASO 2: LÓGICA DE EVENTOS (Desacoplar el HTML)
+    // =====================================================================
+
+    /**
+     * Asigna el listener a todos los botones de "Añadir al Carrito".
+     */
+    const setupAddToCartListeners = () => {
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const product = {
+                    productId: button.dataset.productId,
+                    name: button.dataset.name,
+                    // Aseguramos que el precio sea un número flotante
+                    price: parseFloat(button.dataset.price) 
+                };
+                addToCart(product);
+            });
+        });
+    }
+
+    // =====================================================================
+    // PASO 3: LÓGICA DE TIEMPO REAL (onSnapshot)
+    // =====================================================================
+
+    /**
+     * Escucha los cambios en el documento del carrito en tiempo real.
+     */
+    const setupCartListener = () => {
+        if (!cartRef) return; 
+
+        onSnapshot(cartRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const cartData = docSnap.data();
+                // Si items no es un array, lo inicializamos como vacío
+                const items = Array.isArray(cartData.items) ? cartData.items : [];
+                renderCart(items);
+            } else {
+                renderCart([]);
+                // Creación inicial del documento si no existe
+                setDoc(cartRef, { items: [], createdAt: new Date() }, { merge: true }).catch(e => console.error("Error al crear documento inicial:", e));
+            }
+        }, (error) => {
+            console.error("Error en listener de Firestore:", error);
+            errorEl.classList.remove('d-none');
+            errorEl.innerHTML = 'Error al cargar el carrito en tiempo real. Revisa las Reglas de Seguridad.';
+        });
+    };
+
+    /**
+     * Dibuja los elementos del carrito en la interfaz de usuario.
+     * @param {Array} items - Lista de items del carrito.
+     */
+    const renderCart = (items) => {
+        cartItemsEl.innerHTML = '';
+        let total = 0;
+
+        if (items.length === 0) {
+            cartItemsEl.innerHTML = '<li class="list-group-item text-secondary p-2" style="background-color: #1a1e24; border-color: #333;">El carrito está vacío.</li>';
+        } else {
+            items.forEach(item => {
+                const itemPrice = parseFloat(item.price);
+                const itemQuantity = parseInt(item.quantity);
+                if (isNaN(itemPrice) || isNaN(itemQuantity)) return;
+
+                const subtotal = itemPrice * itemQuantity;
+                total += subtotal;
+
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center text-white p-2';
+                li.style.backgroundColor = '#1a1e24';
+                li.style.borderColor = '#333';
+                li.innerHTML = `
+                    <div class="flex-grow-1">
+                        ${item.name} 
+                        <span class="badge bg-primary rounded-pill ms-2">${item.quantity}</span>
+                        <small class="d-block text-secondary">$${item.price.toFixed(2)} c/u</small>
+                    </div>
+                    <span class="text-warning fw-bold ms-2">$${subtotal.toFixed(2)}</span>
+                    <button class="btn btn-sm btn-outline-danger ms-2 remove-item" data-product-id="${item.productId}" style="--bs-btn-padding-y: .2rem; --bs-btn-padding-x: .4rem; font-size: .75rem; border-radius: 0.3rem;">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                `;
+                cartItemsEl.appendChild(li);
+            });
+            
+            // Añadir event listeners para los botones de eliminar
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.dataset.productId;
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        cartTotalEl.textContent = `$${total.toFixed(2)}`;
+        checkoutBtn.disabled = total === 0;
+        checkoutBtn.textContent = total > 0 ? `Pagar $${total.toFixed(2)}` : 'Finalizar Compra';
+    }
+
+    // =====================================================================
+    // PASO 4: FUNCIONES DE MANEJO DE DATOS (CRUD)
+    // =====================================================================
+
+    /**
+     * Añade o incrementa la cantidad de un producto en el carrito de Firestore.
+     * @param {Object} product - {productId, name, price}
+     */
+    const addToCart = async (product) => {
+        if (!isFirebaseReady || !cartRef) {
+            console.error("Sistema de carrito no inicializado. isFirebaseReady:", isFirebaseReady);
+            errorEl.classList.remove('d-none');
+            errorEl.innerHTML = `<strong>Base de datos no lista.</strong> Por favor, espera la conexión.`;
+            return;
+        }
+
+        try {
+            const originalButton = document.querySelector(`.add-to-cart-btn[data-product-id="${product.productId}"]`);
+            if (originalButton) {
+                 originalButton.disabled = true;
+                 originalButton.innerHTML = '<i class="fas fa-plus-circle me-2"></i> Agregando...';
+            }
+            
+            const cartDoc = await getDoc(cartRef);
+            let items = [];
+
+            if (cartDoc.exists()) {
+                const data = cartDoc.data();
+                items = Array.isArray(data.items) ? data.items : [];
+            }
+
+            const existingItemIndex = items.findIndex(item => item.productId === product.productId);
+
+            if (existingItemIndex > -1) {
+                // Incrementar la cantidad
+                items[existingItemIndex].quantity = (items[existingItemIndex].quantity || 0) + 1;
+            } else {
+                // Añadir el nuevo producto
+                items.push({ 
+                    productId: product.productId,
+                    name: product.name,
+                    price: product.price, 
+                    quantity: 1 
+                });
+            }
+
+            await setDoc(cartRef, { items: items, lastUpdated: new Date() });
+            
+        } catch (e) {
+            console.error("Error al añadir al carrito: ", e);
+            errorEl.classList.remove('d-none');
+            errorEl.innerHTML = `<strong>Error de escritura:</strong> ${e.message}. Revisa tus reglas de seguridad.`;
+        } finally {
+            if (originalButton) {
+                originalButton.disabled = false;
+                originalButton.innerHTML = '<i class="fas fa-cart-plus me-2"></i> Añadir al Carrito';
+            }
+        }
+    };
+
+    /**
+     * Elimina completamente un producto del carrito en Firestore.
+     * @param {string} productId - ID del producto a eliminar.
+     */
+    const removeFromCart = async (productId) => {
+        if (!isFirebaseReady || !cartRef) return;
+
+        try {
+            const cartDoc = await getDoc(cartRef);
+            if (cartDoc.exists()) {
+                const items = Array.isArray(cartDoc.data().items) ? cartDoc.data().items : [];
+                
+                const updatedItems = items.filter(item => item.productId !== productId);
+
+                await setDoc(cartRef, { items: updatedItems, lastUpdated: new Date() });
+            }
+        } catch (e) {
+            console.error("Error al eliminar del carrito: ", e);
+             errorEl.classList.remove('d-none');
+            errorEl.innerHTML = `<strong>Error de eliminación:</strong> ${e.message}.`;
+        }
+    }
+    
+    // Iniciar la aplicación al cargar el DOM
+    window.addEventListener('DOMContentLoaded', initFirebase);
+</script>
+</body>
+</html>

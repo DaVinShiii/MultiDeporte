@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eventos y Ligas - Multideporte Pro{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-white mb-4">Eventos, Campeonatos y Ligas</h1>
+    <p class="text-light-grey mb-5">Resultados al minuto, calendarios y tablas de posiciones de las principales competiciones.</p>
+
+    <div class="row">
+        
+        {# PESTAÑAS DE NAVEGACIÓN #}
+        <div class="col-12 mb-4">
+            <ul class="nav nav-pills" id="eventTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="results-tab" data-bs-toggle="tab" data-bs-target="#results" type="button" role="tab" aria-controls="results" aria-selected="true" style="background-color: var(--accent-blue);">Resultados Recientes</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-white" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#schedule" type="button" role="tab" aria-controls="schedule" aria-selected="false">Próximo Calendario</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-white" id="tables-tab" data-bs-toggle="tab" data-bs-target="#tables" type="button" role="tab" aria-controls="tables" aria-selected="false">Tablas y Clasificaciones</button>
+                </li>
+            </ul>
+        </div>
+
+        {# CONTENIDO DE LAS PESTAÑAS #}
+        <div class="col-lg-12 tab-content" id="eventTabsContent">
+            
+            {# CONTENIDO 1: RESULTADOS #}
+            <div class="tab-pane fade show active" id="results" role="tabpanel" aria-labelledby="results-tab">
+                <h3 class="text-white mb-3">Última Jornada</h3>
+                {# Aquí se insertará la lista de partidos con resultados #}
+                <div class="list-group">
+                    <div class="list-group-item d-flex justify-content-between align-items-center" style="background-color: var(--card-bg); border-color: var(--border-grey);">
+                        <span class="badge bg-secondary me-2">FÚTBOL</span>
+                        <span class="text-white fw-bold">Equipo A</span>
+                        <span class="text-primary fw-bold fs-5">3 - 1</span>
+                        <span class="text-white fw-bold">Equipo B</span>
+                        <small class="text-light-grey ms-auto">Finalizado</small>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center" style="background-color: var(--card-bg); border-color: var(--border-grey);">
+                        <span class="badge bg-secondary me-2">BALONCESTO</span>
+                        <span class="text-white fw-bold">Lakers</span>
+                        <span class="text-primary fw-bold fs-5">112 - 110</span>
+                        <span class="text-white fw-bold">Celtics</span>
+                        <small class="text-light-grey ms-auto">Finalizado (OT)</small>
+                    </div>
+                </div>
+            </div>
+
+            {# CONTENIDO 2: CALENDARIO #}
+            <div class="tab-pane fade" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+                <h3 class="text-white mb-3">Partidos Próximos</h3>
+                <p class="text-white-50">Cargando próximos eventos...</p>
+            </div>
+
+            {# CONTENIDO 3: TABLAS #}
+            <div class="tab-pane fade" id="tables" role="tabpanel" aria-labelledby="tables-tab">
+                <h3 class="text-white mb-3">Clasificación de Liga Ejemplo</h3>
+                <table class="table table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Equipo</th>
+                            <th scope="col">Puntos</th>
+                            <th scope="col">PG</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">1</th><td>Equipo X</td><td>55</td><td>18</td></tr>
+                        <tr><th scope="row">2</th><td>Equipo Y</td><td>52</td><td>17</td></tr>
+                        {# ... más filas ... #}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

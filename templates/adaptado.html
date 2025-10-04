@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Deporte Adaptado - Multideporte Pro{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-white mb-4"><i class="fas fa-wheelchair me-2"></i> Deporte Adaptado y paralímpico</h1>
+    <p class="text-white-50 mb-5">Un espacio dedicado a la inclusión, la superación y las guías de entrenamiento para todos.</p>
+
+    {# SECCIÓN DE GUÍAS Y ENTRENAMIENTO #}
+    <div class="row mb-5">
+        <h2 class="text-white mb-4 border-bottom pb-2 border-primary">Guías de Entrenamiento Inclusivo</h2>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card h-100" style="background-color: var(--card-bg); border: 1px solid var(--border-grey);">
+                <div class="card-body">
+                    <h5 class="card-title text-primary fw-bold">Rutinas en Silla de Ruedas</h5>
+                    {# CAMBIO CLAVE: text-light-grey -> text-white #}
+                    <p class="card-text text-white">Fuerza de tren superior y movilidad para baloncesto y tenis adaptado.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Ver Rutina</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100" style="background-color: var(--card-bg); border: 1px solid var(--border-grey);">
+                <div class="card-body">
+                    <h5 class="card-title text-primary fw-bold">Equilibrio y Coordinación</h5>
+                    {# CAMBIO CLAVE: text-light-grey -> text-white #}
+                    <p class="card-text text-white">Ejercicios de bajo impacto para la rehabilitación y el mantenimiento físico.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Ver Guía Completa</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# SECCIÓN DE IMPLEMENTOS Y RECURSOS #}
+    <div class="row mb-5">
+        <h2 class="text-white mb-4 border-bottom pb-2 border-primary">Implementos Específicos</h2>
+        <div class="col-12">
+            <p class="text-white">Explora el equipo necesario para deportes como el Boccia, natación paralímpica o ciclismo de mano.</p>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center" style="background-color: var(--card-bg); border-color: var(--border-grey);">
+                    <span class="text-white fw-bold">Sillas de Ruedas Deportivas</span>
+                    <a href="{% url 'tienda' %}" class="btn btn-sm btn-success">Buscar en Tienda</a>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" style="background-color: var(--card-bg); border-color: var(--border-grey);">
+                    <span class="text-white fw-bold">Guías de Audiodescripción</span>
+                    <a href="#" class="btn btn-sm btn-warning">Descargar Recursos</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

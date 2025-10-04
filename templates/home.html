@@ -1,0 +1,402 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Estilos temporales para asegurar el tema oscuro y los colores de acento */
+    :root {
+        --dark-bg-card: #202A40;
+        --dark-bg-body: #121A2C; /* Asumiendo un fondo general más oscuro */
+        --accent-blue: #007bff; /* Color de acento azul (lo mantengo como en tu original) */
+        --border-grey: #343a40; /* Color para bordes en dark mode */
+    }
+    .text-white { color: #fff !important; }
+    .btn-primary { background-color: var(--accent-blue) !important; border-color: var(--accent-blue) !important; }
+    .banner-image { background-color: var(--dark-bg-body); }
+    .card-dark { background-color: var(--dark-bg-card) !important; color: #fff; }
+    .list-group-item-dark { background-color: var(--dark-bg-card) !important; border-color: var(--border-grey) !important; }
+    .article-image { width: 60px; height: 60px; object-fit: cover; }
+
+    /* ESTILOS AÑADIDOS PARA EL DROPDOWN (Menú Desplegable) */
+    .icon-dropdown-container {
+        position: relative;
+        display: inline-block;
+        /* Asegura que el contenedor de los iconos es relativo para posicionar el menú */
+    }
+
+    .icon-dropdown-menu {
+        display: none; /* Oculto por defecto */
+        position: absolute;
+        top: 100%; /* Justo debajo del icono */
+        left: 50%;
+        transform: translateX(-50%); /* Centra el menú horizontalmente */
+        min-width: 150px; /* Ancho mínimo para las opciones */
+        background-color: var(--dark-bg-card); /* Fondo oscuro del menú */
+        border: 1px solid var(--border-grey);
+        border-radius: 5px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        z-index: 1000; /* Asegura que esté por encima de otros elementos */
+        padding: 8px 0;
+    }
+
+    .icon-dropdown-menu a {
+        color: #fff; /* Color de texto en el menú */
+        padding: 8px 12px;
+        text-decoration: none;
+        display: block;
+        font-size: 0.9rem;
+    }
+
+    .icon-dropdown-menu a:hover {
+        background-color: rgba(255, 255, 255, 0.08); /* Ligero hover en dark mode */
+        color: var(--accent-blue);
+    }
+
+    /* Mostrar el menú al pasar el mouse por el contenedor */
+    .icon-dropdown-container:hover .icon-dropdown-menu {
+        display: block;
+    }
+    
+    /* Pequeño ajuste para que el texto del ícono principal no se mueva */
+    .icon-item a {
+        display: block; /* Asegura que el enlace ocupe todo el espacio del icono-item */
+    }
+
+    /* Estilos para los íconos de redes sociales */
+    .social-icon {
+        transition: transform 0.3s, color 0.3s;
+        margin: 0 15px;
+        font-size: 2.5rem; /* Íconos grandes */
+        color: #fff; /* Ícono blanco por defecto */
+    }
+
+    .social-icon:hover {
+        transform: scale(1.15); /* Efecto de crecimiento al pasar el mouse */
+        color: var(--accent-blue); /* Color de acento al hacer hover */
+    }
+
+    .social-icon.fa-whatsapp:hover { color: #25D366; } /* Color WhatsApp */
+    .social-icon.fa-facebook:hover { color: #1877F2; } /* Color Facebook */
+    .social-icon.fa-instagram:hover { color: #E4405F; } /* Color Instagram */
+    .social-icon.fa-envelope:hover { color: #FFD700; } /* Color Correo (Amarillo/Oro) */
+
+</style>
+
+<div class="container-fluid p-0 mb-5" style="position: relative;">
+    {% if banner_noticia %}
+    <div class="banner-image shadow-lg" 
+        style="background-image: url({% static 'img/multideporte_pro_logo.jpeg' %});
+                background-size: cover; 
+                background-position: center; 
+                height: 450px; /* Un poco más alto para impacto */
+                display: flex; 
+                align-items: flex-end; 
+                padding: 40px; 
+                position: relative;
+                border-radius: 0 0 10px 10px;">
+        <!-- Capa de Oscurecimiento más intensa -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); border-radius: 0 0 10px 10px;"></div>
+
+        <div class="text-white" style="z-index: 1;">
+            <p class="mb-1 text-uppercase fw-bold text-primary">Noticia Principal</p>
+            <h1 class="display-5 fw-bolder mb-3">
+                ¡Madrid se lleva el Clásico en un partido ÉPICO!
+            </h1>
+            <a href="#" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">LEER MÁS</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-secondary text-center py-5 rounded-bottom-3 shadow-lg">
+        <h1 class="text-white">Banner Principal (Datos Ficticios)</h1>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Barra de Navegación de Íconos (Funcionalidades Clave) -->
+<div class="container mb-5">
+    <div class="row">
+        <!-- Reemplazo de inline style por la clase card-dark -->
+        <div class="col-12 card-dark py-3 d-flex justify-content-around rounded-3 shadow-sm">
+            
+            <!-- 1. ADAPTADO con Dropdown -->
+            <div class="icon-item text-center icon-dropdown-container">
+                <a href="{% url 'adaptado' %}" class="text-white text-decoration-none">
+                    <i class="fas fa-wheelchair fa-2x mb-1" style="color: var(--accent-blue);"></i>
+                    <p class="mb-0 small fw-bold">Adaptado</p>
+                </a>
+                <!-- Menú Desplegable Adaptado -->
+                <div class="icon-dropdown-menu">
+                    <a href="#" class="dropdown-item">Reglas</a>
+                    <a href="#" class="dropdown-item">Noticias</a>
+                    <a href="#" class="dropdown-item">Atletas Pro</a>
+                </div>
+            </div>
+            
+            <!-- 2. EVENTOS con Dropdown -->
+            <div class="icon-item text-center icon-dropdown-container">
+                <a href="{% url 'eventos' %}" class="text-white text-decoration-none">
+                    <i class="fas fa-trophy fa-2x mb-1" style="color: var(--accent-blue);"></i>
+                    <p class="mb-0 small fw-bold">Eventos</p>
+                </a>
+                <!-- Menú Desplegable Eventos -->
+                <div class="icon-dropdown-menu">
+                    <a href="#" class="dropdown-item">Calendario</a>
+                    <a href="#" class="dropdown-item">Resultados</a>
+                    <a href="#" class="dropdown-item">Inscripción</a>
+                </div>
+            </div>
+
+            <!-- 3. TIENDA PRO con Dropdown -->
+            <div class="icon-item text-center icon-dropdown-container">
+                <a href="{% url 'tienda' %}" class="text-white text-decoration-none">
+                    <i class="fas fa-shopping-cart fa-2x mb-1" style="color: var(--accent-blue);"></i>
+                    <p class="mb-0 small fw-bold">Tienda Pro</p>
+                </a>
+                <!-- Menú Desplegable Tienda Pro -->
+                <div class="icon-dropdown-menu">
+                    <a href="#" class="dropdown-item">Camisetas</a>
+                    <a href="#" class="dropdown-item">Equipamiento</a>
+                    <a href="#" class="dropdown-item">Outlet</a>
+                </div>
+            </div>
+            
+            <!-- 4. FAVORITOS (Sin Dropdown) -->
+            <div class="icon-item text-center">
+                <a href="#" class="text-white text-decoration-none">
+                    <i class="fas fa-star fa-2x mb-1 text-warning"></i>
+                    <p class="mb-0 small fw-bold">Favoritos</p>
+                </a>
+            </div>
+            
+            <!-- 5. SERVICIOS (Sin Dropdown) -->
+            <div class="icon-item text-center">
+                <a href="#" class="text-white text-decoration-none">
+                    <i class="fas fa-concierge-bell fa-2x mb-1 text-secondary"></i>
+                    <p class="mb-0 small fw-bold">Servicios</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        
+        <!-- COLUMNA IZQUIERDA (Noticias, Videos, Opinión) -->
+        <div class="col-lg-8">
+            
+            <!-- 1. ÚLTIMAS NOTICIAS -->
+            <h2 class="text-white fw-bold mb-3 border-bottom border-primary pb-2">Últimas Noticias</h2>
+            <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+                {% for noticia in ultimas_noticias %}
+                <div class="col">
+                    <!-- Uso de card-dark para consistencia -->
+                    <div class="card h-100 border-0 card-dark shadow-sm">
+                        <div class="card-img-top bg-secondary" style="height: 180px; position: relative; overflow: hidden;"> 
+                            <img src="{% static 'img/multideporte_pro_logo.jpeg' %}" 
+                                    alt="Noticia" 
+                                    class="w-100 h-100 object-fit-cover opacity-50"
+                                    style="filter: grayscale(100%);">
+                            <span class="badge rounded-pill bg-primary position-absolute top-0 start-0 m-2 fw-bold">
+                                {{ noticia.categoria.nombre|default:"FÚTBOL" }}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title text-white text-truncate fw-bold">{{ noticia.titulo|default:"Baloncesto: Lakers ganan en el último segundo!" }}</h5>
+                            <a href="#" class="text-decoration-none small text-primary">Ver Noticia</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                
+                {% for i in "1234" %}
+                <div class="col">
+                    <div class="card h-100 border-0 card-dark shadow-sm">
+                        <div class="card-img-top bg-dark text-center d-flex align-items-center justify-content-center" style="height: 180px; position: relative;">
+                            <i class="fas fa-newspaper fa-3x text-secondary"></i>
+                            <span class="badge rounded-pill bg-primary position-absolute top-0 start-0 m-2 fw-bold">FÚTBOL</span>
+                        </div>
+                        <div class="card-body">
+                            <!-- text-white se añade para asegurar visibilidad -->
+                            <h5 class="card-title text-white fw-bold">Noticia de Relleno {{ i }}</h5> 
+                            <a href="#" class="text-decoration-none small text-primary">Ver Noticia</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+
+            <!-- 2. VIDEOS DESTACADOS - ¡Actualizado a Bootstrap 5 Ratio! -->
+            <h2 class="text-white fw-bold mb-3 border-bottom border-primary pb-2">Videos Destacados</h2>
+            <div class="row g-4 mb-5">
+                
+                <!-- FILA 1: VIDEO GRANDE (Uso de ratio de Bootstrap 5) -->
+                <div class="col-12">
+                   <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-lg mb-2">
+                        <iframe src="https://www.youtube.com/embed/EeObi-b84u4" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                   </div>
+                   <p class="text-white mt-2 fw-bold">Análisis: Los 5 mejores goles de la temporada</p>
+                </div>
+                
+                <!-- FILA 2: DOS VIDEOS PEQUEÑOS EN PARALELO (Uso de ratio de Bootstrap 5) -->
+                <div class="col-md-6">
+                    <div class="ratio ratio-4x3 rounded-3 overflow-hidden shadow-sm">
+                        <!-- Placeholder visual -->
+                        <div class="bg-dark text-center d-flex align-items-center justify-content-center">
+                            <i class="fas fa-video fa-3x text-secondary"></i>
+                        </div>
+                    </div>
+                    <p class="text-white mt-2">Próximo documental deportivo</p>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="ratio ratio-4x3 rounded-3 overflow-hidden shadow-sm">
+                        <!-- Placeholder visual -->
+                        <div class="bg-dark text-center d-flex align-items-center justify-content-center">
+                            <i class="fas fa-video fa-3x text-secondary"></i>
+                        </div>
+                    </div>
+                    <p class="text-white mt-2">Entrenamiento de alta intensidad</p>
+                </div>
+            </div>
+
+            <!-- 3. ARTÍCULOS DE OPINIÓN -->
+            <h2 class="text-white fw-bold mb-3 border-bottom border-primary pb-2">Artículos de Opinión</h2>
+            <div class="row row-cols-1 g-3 mb-5">
+                {% for articulo in articulos_opinion %}
+                <div class="col">
+                    <div class="card border-0 card-dark p-3 shadow-sm">
+                        <div class="d-flex align-items-center">
+                            <img src="{% static 'img/multideporte_pro_logo.jpeg' %}" 
+                                    alt="Autor" 
+                                    class="rounded-circle me-3 bg-secondary article-image border border-primary p-1"> 
+                            <div>
+                                <p class="fw-bold mb-0 text-white">{{ articulo.titulo|default:"La táctica redescubre el nuevo estilo del Atleti" }}</p>
+                                <small class="text-secondary">Opinión por **Autor Experto**</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col">
+                    <div class="card border-0 card-dark p-3 shadow-sm">
+                        <div class="d-flex align-items-center">
+                            <img src="{% static 'img/multideporte_pro_logo.jpeg' %}" 
+                                    alt="Autor" 
+                                    class="rounded-circle me-3 bg-secondary article-image border border-primary p-1"> 
+                            <div>
+                                <p class="fw-bold mb-0 text-white">La táctica secreta detrás del nuevo clásico</p>
+                                <small class="text-secondary">Opinión: ¿Es el mejor momento...?</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card border-0 card-dark p-3 shadow-sm">
+                        <div class="d-flex align-items-center">
+                            <img src="{% static 'img/multideporte_pro_logo.jpeg' %}" 
+                                    alt="Autor" 
+                                    class="rounded-circle me-3 bg-secondary article-image border border-primary p-1"> 
+                            <div>
+                                <p class="fw-bold mb-0 text-white">Un análisis al mejor partido de la semana.</p>
+                                <small class="text-secondary">Artículo: Tenis</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div> 
+        
+        <!-- COLUMNA DERECHA (Eventos, Ventas) -->
+        <div class="col-lg-4">
+            
+            <!-- 1. PRÓXIMOS EVENTOS -->
+            <div class="card border-0 mb-4 card-dark shadow">
+                <div class="card-header border-0 text-white card-dark pb-0">
+                    <h5 class="mb-0 fw-bold">Próximos Eventos <a href="{% url 'eventos' %}" class="badge bg-primary float-end text-decoration-none">Ver Todos</a></h5>
+                </div>
+                <ul class="list-group list-group-flush pt-2">
+                    {% for evento in proximos_eventos %}
+                    <li class="list-group-item d-flex align-items-center list-group-item-dark">
+                        <i class="fas {{ evento.icono_clase }} fa-lg me-3" style="color: var(--accent-blue);"></i>
+                        <div>
+                            <p class="mb-0 fw-bold text-white">{{ evento.titulo|default:"Fútbol: Barcelona vs. Atlético Madrid" }}</p>
+                            <small class="text-secondary">{{ evento.descripcion|default:"Mañana - 20:00h" }}</small>
+                        </div>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item d-flex align-items-center list-group-item-dark">
+                        <i class="fas fa-futbol fa-lg me-3" style="color: var(--accent-blue);"></i>
+                        <div><p class="mb-0 fw-bold text-white">Fútbol: Partido A vs. Partido B</p><small class="text-secondary">Mañana - 20:00h</small></div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center list-group-item-dark">
+                        <i class="fas fa-car-side fa-lg me-3" style="color: var(--accent-blue);"></i>
+                        <div><p class="mb-0 fw-bold text-white">Fórmula 1: Gran Premio de...</p><small class="text-secondary">Domingo 15:00h</small></div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center list-group-item-dark">
+                        <i class="fas fa-basketball-ball fa-lg me-3" style="color: var(--accent-blue);"></i>
+                        <div><p class="mb-0 fw-bold text-white">Baloncesto: NBA Playoffs</p><small class="text-secondary">Esta noche</small></div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <!-- 2. SECCIÓN DE VENTAS (Promoción) -->
+            <div class="card border-0 mb-4 text-center bg-danger shadow-lg">
+                <div class="card-body">
+                    <h5 class="card-title text-white fw-bolder text-uppercase">¡Oferta Exclusiva!</h5>
+                    <p class="card-text text-white small mb-3">Equípate con lo último. Descuentos en la Tienda Pro.</p>
+                    
+                    <div class="bg-dark mx-auto my-3 p-3 rounded-circle shadow-lg" style="width: 110px; height: 110px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-tshirt fa-4x text-white"></i>
+                    </div>
+                    
+                    <a href="{% url 'tienda' %}" class="btn btn-warning btn-lg fw-bold rounded-pill mt-2 px-5">Ver Tienda Ahora</a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- NUEVA SECCIÓN: REDES SOCIALES Y CONTACTO -->
+<div class="container-fluid py-4 mt-5" style="background-color: var(--dark-bg-card);">
+    <div class="container text-center">
+        <h3 class="text-white fw-bold mb-4">¡Síguenos y Contacta!</h3>
+        
+        <div class="d-flex justify-content-center align-items-center mb-4">
+            
+            <!-- Facebook -->
+            <a href="https://facebook.com/tupagina" target="_blank" class="social-icon fa-stack" title="Facebook">
+                <i class="fab fa-facebook social-icon"></i>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/tuusuario" target="_blank" class="social-icon fa-stack" title="Instagram">
+                <i class="fab fa-instagram social-icon"></i>
+            </a>
+
+            <!-- WhatsApp (Enlace a número de teléfono) -->
+            <a href="https://wa.me/tunumero" target="_blank" class="social-icon fa-stack" title="WhatsApp">
+                <i class="fab fa-whatsapp social-icon"></i>
+            </a>
+
+            <!-- Correo Electrónico (Enlace mailto) -->
+            <a href="mailto:tucorreo@example.com" class="social-icon fa-stack" title="Correo Electrónico">
+                <i class="fas fa-envelope social-icon"></i>
+            </a>
+
+        </div>
+
+        <p class="text-secondary small mb-0">© 2024 Multideporte Pro. Todos los derechos reservados.</p>
+        <p class="text-secondary small">Contacto: tucorreo@example.com</p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+/* static/css/custom.css */
+
+/* 1. Definición de Variables de Color */
+:root {
+     --main-bg: #0b162a; /* CAMBIO: Fondo oscuro principal, similar al logo */
+     --card-bg: #202A40; /* Fondo de tarjetas */
+     --accent-blue: #007bff; /* Azul primario (para íconos y botones) */
+     --accent-red: #DC3545; /* Rojo secundario (opcional, para highlights) */
+     --border-grey: #dee7ef; /* Borde sutil (mantengo el gris, pero quizás quieras un borde oscuro: #333) */
+     --light-grey: #e1e8ef; /* Texto gris claro */
+    }
+    
+    /* 2. Estilo General */
+    body {
+     background-color: var(--main-bg); /* Ahora será el azul oscuro */
+     color: #FFFFFF;
+    }
+    
+    /* 3. Estilos de Navegación/Iconos */
+    .icon-item a {
+     color: var(--light-grey);
+     text-decoration: none;
+     transition: color 0.2s;
+    }
+    .icon-item a:hover {
+     color: var(--accent-blue);
+    }
+    
+    /* 4. CLAVES PARA LAS IMÁGENES Y LOGO (AJUSTES DE VISUALIZACIÓN) */
+    
+    /* Estilo del banner principal (para el fondo de imagen) */
+    .banner-image {
+     background-size: cover !important;
+     background-position: center !important;
+     background-repeat: no-repeat !important;
+     height: 400px; /* Altura para el banner */
+    }
+    
+    /* Estilo para las imágenes dentro de las tarjetas de noticias */
+    /* Usamos background-size: contain para que el logo de relleno se vea completo sin estirarse */
+    .card-img-top {
+     height: 180px; /* Altura fija para el área de la noticia */
+     width: 100%;
+     background-size: contain !important; 
+     background-position: center !important;
+     background-repeat: no-repeat !important;
+    }
+    
+    /* Estilo para las imágenes de los artículos de opinión (cuadradas) */
+    /* Asegura que el logo se vea centrado y no se estire */
+    .article-image {
+     width: 100px;
+     height: 100px;
+     object-fit: contain; /* Usa 'contain' para el logo de relleno */
+     background-size: contain !important;
+     background-position: center !important;
+     background-repeat: no-repeat !important;
+    }
+    
+    /* Estilo para el mockup del móvil */
+    /* Asegura que el logo se ajuste al tamaño del contenedor del móvil */
+    .mobile-mockup-image {
+     max-height: 300px;
+     width: auto;
+     object-fit: contain;
+     background-size: contain !important;
+     background-position: center !important;
+     background-repeat: no-repeat !important;
+    }
+    
+    /* 5. ESTILOS AÑADIDOS PARA VIDEOS Y VENTAS */
+    
+    /* Estilos para la sección de Videos (Mantener la proporción 16:9 y 4:3) */
+    .embed-responsive {
+     position: relative;
+     display: block;
+     width: 100%;
+     padding: 0;
+     overflow: hidden;
+    }
+    
+    /* Relación de aspecto 16:9 (para videos horizontales) */
+    .embed-responsive-16by9::before {
+     content: "";
+     display: block;
+     padding-top: 56.25%; 
+    }
+    
+    /* Relación de aspecto 4:3 (para otros contenedores de video) */
+    .embed-responsive-4by3::before {
+     content: "";
+     display: block;
+     padding-top: 75%; 
+    }
+    
+    .embed-responsive .embed-responsive-item,
+    .embed-responsive iframe,
+    .embed-responsive video {
+     position: absolute;
+     top: 0;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+    border: 0;
+    }
+    
+    /* Estilo para la sección de ventas (icono del producto) */
+    .card-body .fa-tshirt {
+     color: #FFFFFF; /* Icono blanco */
+    }
+
+    /* static/css/custom.css */
+
+/* ... (el resto de tu código CSS) ... */
+
+/* 6. ESTILO DEL NAVBAR Y FOOTER (PARA USAR EL FONDO PRINCIPAL) */
+.navbar-custom, .footer-custom {
+    background-color: var(--main-bg) !important;
+}
+
+/* 7. CLASES DE RELLENO (PARA INTEGRAR MEJOR EL GRIS DE BOOTSTRAP) */
+.bg-secondary {
+    background-color: var(--card-bg) !important;
+}
